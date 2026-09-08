@@ -3,9 +3,10 @@
 Two safe phases. Start with DSU (no unlock, no root, reversible) to sanity
 check the image; only then unlock and flash for permanence.
 
-> **Back up first.** A GSI flash replaces the system partition. The stock
-> image can be restored via Daylight's tooling / an OTA zip — have one at
-> hand before unlocking. See daylighthacker.wiki for stock assets.
+> **Back up first.** A GSI flash replaces the system partition. Daylight
+> publishes no firmware images, so pull the stock OTA zip **while the device
+> still boots stock** — see [`docs/stock-recovery.md`](stock-recovery.md).
+> daylighthacker.wiki also collects stock assets.
 
 ## Phase 0 — verify the image with DSU (recommended first step)
 
@@ -151,6 +152,13 @@ Tool, **Download Only** mode, stock `0.9.9.58`, then Daylight's OTA path
 `system`/`vbmeta` images you backed up in the beginning; that only reverts the
 system slot, so use the SP Flash Tool flow if you want a genuine stock unit
 back (correct preloader/boot/`vbmeta`, no disabled verity).
+
+If you didn't back anything up: Daylight publishes no firmware, but its OTA
+server will hand any registered serial the full OTA zip, which unpacks to the
+images `fastboot` needs. Full procedure — plus the two routes that look
+obvious and fail on this device (`adb root` crash-loops `adbd` here; mtkclient
+is closed on this G99) — in
+[`docs/stock-recovery.md`](stock-recovery.md).
 
 ## Troubleshooting
 
