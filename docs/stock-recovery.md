@@ -1,9 +1,10 @@
 # Getting a copy of stock (Sol:OS)
 
 `README.md` and `docs/flash.md` both say to keep a copy of stock on hand
-before unlocking. Daylight publishes no firmware images, so "keep a copy" is
-easier said than done — this is what actually works, and the two obvious
-routes that don't.
+before unlocking. Daylight's own image is made for SP Flash Tool and needs an
+x86-64 Linux host ([`docs/restore-stock.md`](restore-stock.md)). This page is
+about the copy that `fastboot` can flash, and the two obvious routes to one
+that don't work.
 
 ## What works: Daylight's own OTA server hands you the full zip
 
@@ -61,14 +62,21 @@ directly for a vendor DA file — which is a support ticket, not a procedure.
 
 ## Restoring
 
-With the OTA zip unpacked, from fastbootd:
+With the OTA zip unpacked:
 
 ```bash
+# from fastbootd (adb reboot fastboot)
 fastboot flash system  system.img
-fastboot flash vbmeta  vbmeta.img      # re-enables verification if you want it
 fastboot flash boot    boot.img        # NOTE: this also removes Magisk, if rooted
+
+# from the bootloader (fastboot reboot bootloader); fastbootd on the DC-1 has
+# no vbmeta partition. On macOS use tools/fb.py here, see docs/flash.md.
+fastboot flash vbmeta  vbmeta.img      # re-enables verification if you want it
 fastboot reboot
 ```
+
+This restores the system slot only. For a unit that is stock on every
+partition, use [`docs/restore-stock.md`](restore-stock.md).
 
 Flash `boot` only if you actually need it — on a rooted install that is the
 step that drops root, and a system-only restore leaves Magisk in place.
