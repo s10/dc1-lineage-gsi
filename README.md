@@ -77,7 +77,7 @@ PaperMode-app/             No-root Android app (grayscale/refresh/warm overlay)
 - [x] First full ROM build + on-device validation (booting, both variants; see Releases)
 - [x] Amber node auto-discovery validated on-device (`/sys/class/leds/lcd-backlight-amber`), end-to-end crossfade verified under enforcing SELinux
 
-Tracking issue: https://github.com/sethforprivacy/dc1-lineage-gsi/issues/1 (updated automatically by CI)
+Tracking issue: https://github.com/s10/dc1-lineage-gsi/issues?q=label%3Aupstream-update (updated automatically by CI)
 
 ## Getting involved / building
 

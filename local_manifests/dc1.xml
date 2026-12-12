@@ -12,6 +12,6 @@
        cd device/phh/treble && bash generate.sh vendor/dc1/common.mk
 -->
 <manifest>
-  <remote name="dc1" fetch="https://github.com/sethforprivacy/" />
+  <remote name="dc1" fetch="https://github.com/s10/" />
   <project path="vendor/dc1" name="dc1-lineage-gsi" remote="dc1" revision="main" />
 </manifest>

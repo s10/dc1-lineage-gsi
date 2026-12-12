@@ -22,7 +22,7 @@
 #
 # Env overrides:
 #   DC1_BUILD_DIR   build tree location     (default: ~/dc1-build)
-#   DC1_GITHUB      git remote org url      (default: https://github.com/sethforprivacy/)
+#   DC1_GITHUB      git remote org url      (default: https://github.com/s10/)
 #   DC1_REPO        fork repo name          (default: dc1-lineage-gsi)
 #   DC1_BRANCH      fork branch             (default: main)
 #   DC1_JOBS        parallel jobs           (default: nproc, cap 24)
@@ -33,7 +33,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
 
 BUILD_DIR="${DC1_BUILD_DIR:-$HOME/dc1-build}"
-REMOTE="${DC1_GITHUB:-https://github.com/sethforprivacy/}"
+REMOTE="${DC1_GITHUB:-https://github.com/s10/}"
 REPO="${DC1_REPO:-dc1-lineage-gsi}"
 BRANCH="${DC1_BRANCH:-main}"
 JOBS="${DC1_JOBS:-$(nproc)}"
