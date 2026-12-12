@@ -37,9 +37,11 @@ checked="$(date -u '+%Y-%m-%d %H:%M UTC')"
 if [ "${VRC:-0}" = "0" ]; then
   status=":white_check_mark: **delta valid** — the DC-1 fragment + patchset still fit current upstream."
   label_status="delta-valid"
+  label_stale="patch-conflict"
 else
   status=":warning: **delta INVALID** — upstream moved and the DC-1 delta needs attention. Validation log below."
   label_status="patch-conflict"
+  label_stale="delta-valid"
 fi
 
 vlog="$(cat "$VLOG" 2>/dev/null || echo "(no validation log)")"
@@ -82,7 +84,7 @@ if [ -n "$existing" ] && [ "$existing" != "0" ]; then
     --body-file - <<<"$BODY" >/dev/null
   # reset labels: keep upstream-update, set the delta label, drop the other
   gh issue edit "$existing" --repo "$GITHUB_REPOSITORY" \
-    --remove-label patch-conflict --remove-label delta-valid \
+    --remove-label "$label_stale" \
     --add-label "upstream-update" --add-label "$label_status" >/dev/null 2>&1 || true
   echo "Updated issue #$existing"
 else
