@@ -92,6 +92,28 @@ back (correct preloader/boot/`vbmeta`, no disabled verity).
 
 ## Troubleshooting
 
+**`fastboot` hangs the bootloader on macOS.** In bootloader mode
+(`adb reboot bootloader`) Google's `fastboot` on macOS prints
+`could not clear input pipe`, the bootloader stops answering, and the tablet
+resets through its watchdog. fastbootd (`fastboot reboot fastboot`,
+`adb reboot fastboot`) works with the normal client. For bootloader mode use
+`tools/fb.py`, a minimal fastboot client on pyusb;
+[uv](https://docs.astral.sh/uv/) fetches its two libraries:
+
+```bash
+uv run tools/fb.py getvar:unlocked getvar:current-slot
+uv run tools/fb.py flash=vbmeta_a=vbmeta.img
+uv run tools/fb.py reboot
+```
+
+`fb.py` sends a file unchanged, so it has no `--disable-verity
+--disable-verification`. Set the two flags in the image first (byte 123 = 3,
+which is all those options do):
+
+```bash
+printf '\003' | dd of=vbmeta.img bs=1 seek=123 conv=notrunc
+```
+
 **"android.process.media has stopped working" loop after flashing over kept
 `/data`** — a previous OS build left a newer `downloads.db` schema behind
 (e.g. v116) and the GSI's DownloadProvider (v114) refuses SQLite downgrades,
