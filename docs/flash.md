@@ -92,10 +92,11 @@ DC-1 community (daylighthacker.wiki) — the flow below is the standard one.
 adb reboot bootloader
 fastboot flashing unlock            # wipes data
 
-# 2) Boot fastbootd (userspace fastboot for dynamic partitions)
-fastboot reboot fastboot
-# 3) Disable dm-verity/vbmeta verification so the unsigned GSI boots
+# 2) Still in the bootloader: disable dm-verity/vbmeta verification so the
+#    unsigned GSI boots (fastbootd on the DC-1 has no vbmeta partition)
 fastboot --disable-verity --disable-verification flash vbmeta vbmeta.img
+# 3) Boot fastbootd (userspace fastboot for dynamic partitions)
+fastboot reboot fastboot
 # 4) Flash the GSI to system (A/B handled automatically)
 fastboot flash system system.img
 fastboot reboot
@@ -117,6 +118,9 @@ fastboot reboot
 > you get. Confirm with `fastboot get_unlock_ability`. Nothing else exists on
 > this bootloader: `fastboot oem <anything>` returns `unknown command`, and
 > only `flashing unlock` and `get_unlock_ability` are implemented.
+
+On macOS, steps 1 and 2 run in bootloader mode, where Google's `fastboot`
+hangs; see Troubleshooting for `tools/fb.py`.
 
 Expected result: LineageOS 23.2 boots, unrooted, amber on by default at full
 (`screen_brightness_amber_rate=1023`), Play Services absent until Phase 2.
