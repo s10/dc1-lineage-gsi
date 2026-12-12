@@ -4,6 +4,15 @@ A maintained, unrooted **LineageOS 23.2 (Android 16) GSI** for the Daylight
 DC-1 tablet ("Paper" display, MediaTek MT8781 / Helio G99, A/B + dynamic
 partitions, VNDK 31).
 
+**This repository continues
+[sethforprivacy/dc1-lineage-gsi](https://github.com/sethforprivacy/dc1-lineage-gsi),
+which was archived on 2026-12-12.** On top of it this fork has amber
+frontlight improvements, working hardware buttons, a display bezel fix, and
+more complete flashing and restore guides. We keep using the LineageOS build
+even with Daylight's Sol:OS available: we need Android 16 with monthly
+security updates, and we are not sure that Daylight will provide them
+consistently.
+
 This is a *fork*, not a from-scratch ROM: it is the standard
 [TrebleDroid](https://github.com/TrebleDroid/treble_experimentations)
 LineageOS GSI build with a small DC-1 delta glued on top via a single product
