@@ -30,6 +30,8 @@ td_tag="$(jq -r '.trebledroid.tag // "n/a"' "$DETECT")"
 td_date="$(jq -r '.trebledroid.published // "n/a"' "$DETECT")"
 prev_td="$(jq -r '.prev.trebledroid // "n/a"' "$DETECT")"
 prev_lg="$(jq -r '.prev.lineage_gsi // "n/a"' "$DETECT")"
+sp_level="$(jq -r '.security_patch.level // "n/a"' "$DETECT")"
+prev_sp="$(jq -r '.prev.security_patch // "n/a"' "$DETECT")"
 checked="$(date -u '+%Y-%m-%d %H:%M UTC')"
 
 if [ "${VRC:-0}" = "0" ]; then
@@ -48,6 +50,7 @@ BODY="## Upstream release check — $checked
 |---|---|---|---|
 | LineageOS GSI | \`$prev_lg\` | **\`$lg_tag\`** | $lg_date |
 | TrebleDroid patches | \`$prev_td\` | **\`$td_tag\`** | $td_date |
+| LineageOS security patch level | \`$prev_sp\` | **\`$sp_level\`** | n/a |
 
 $status
 

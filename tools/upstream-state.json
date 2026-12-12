@@ -10,6 +10,11 @@
     "published": "2025-06-16T20:35:14Z",
     "asset": "patches-for-developers.zip"
   },
+  "security_patch": {
+    "repo": "LineageOS/android_vendor_lineage",
+    "branch": "lineage-23.2",
+    "level": "2026-08-01"
+  },
   "lineage_branch": "lineage-23.2",
   "treble_manifest_branch": "android-16.0",
   "checked_at": "2026-08-19T00:00:00Z"

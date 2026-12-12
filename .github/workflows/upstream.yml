@@ -1,8 +1,9 @@
 name: Upstream check
 
-# Detects new upstream releases (LineageOS GSI + TrebleDroid patches),
-# validates that the DC-1 delta still fits, and opens/updates a tracking
-# Issue so a rebuild can be triggered manually and uploaded to Releases.
+# Detects new upstream releases (LineageOS GSI + TrebleDroid patches) and
+# LineageOS security patch level bumps, validates that the DC-1 delta still
+# fits, and opens/updates a tracking Issue so a rebuild can be triggered
+# manually and uploaded to Releases.
 #
 # Runs daily; also on demand with workflow_dispatch.
 
@@ -37,7 +38,10 @@ jobs:
 
       - name: Detect upstream releases
         id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail
           ./tools/detect-upstream.sh | tee /tmp/detect.json
           echo "changed=$(jq -r .changed /tmp/detect.json)" >> "$GITHUB_OUTPUT"
 
